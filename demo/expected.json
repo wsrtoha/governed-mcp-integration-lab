@@ -1,0 +1,438 @@
+{
+ "scenarios": [
+  {
+   "expect": {
+    "audit": [],
+    "exit": 0,
+    "replies": [
+     "DISCOVER_OK",
+     "CATALOG:lookup_record,review_record,sum_values"
+    ]
+   },
+   "profile": "normal",
+   "scenario": "01-discovery-and-catalog",
+   "steps": [
+    {
+     "id": 1,
+     "kind": "discover"
+    },
+    {
+     "id": "r2",
+     "kind": "list"
+    }
+   ],
+   "title": "Discovery and the tool catalog, checked by the client against its own copy of the contract"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "EXECUTED",
+      "executed": true,
+      "profile": "normal",
+      "seq": 1,
+      "tool": "lookup_record"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "RECORD=sample-001;STATE=READY;UNITS=7",
+         "type": "text"
+        }
+       ],
+       "isError": false,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "normal",
+   "scenario": "02-lookup-record",
+   "steps": [
+    {
+     "arguments": {
+      "record": "sample-001"
+     },
+     "id": 1,
+     "kind": "call",
+     "name": "lookup_record"
+    }
+   ],
+   "title": "A direct lookup in the normal profile, without discovery first"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "EXECUTED",
+      "executed": true,
+      "profile": "normal",
+      "seq": 1,
+      "tool": "sum_values"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "SUM=6",
+         "type": "text"
+        }
+       ],
+       "isError": false,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "normal",
+   "scenario": "03-sum-values",
+   "steps": [
+    {
+     "arguments": {
+      "values": [
+       3,
+       -4,
+       7
+      ]
+     },
+     "id": 1,
+     "kind": "call",
+     "name": "sum_values"
+    }
+   ],
+   "title": "A bounded integer sum"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "POLICY_DENIED",
+      "executed": false,
+      "profile": "restricted",
+      "seq": 1,
+      "tool": "lookup_record"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     "CATALOG:review_record,sum_values",
+     {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "POLICY_DENIED",
+         "type": "text"
+        }
+       ],
+       "isError": true,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "restricted",
+   "scenario": "04-restricted-direct-denial",
+   "steps": [
+    {
+     "id": 1,
+     "kind": "list"
+    },
+    {
+     "arguments": {
+      "record": "sample-001"
+     },
+     "id": 2,
+     "kind": "call",
+     "name": "lookup_record"
+    }
+   ],
+   "title": "A direct lookup refused by the restricted profile, although the record is valid"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "APPROVAL_REQUIRED",
+      "executed": false,
+      "profile": "normal",
+      "seq": 1,
+      "tool": "review_record"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "APPROVAL_REQUIRED",
+         "type": "text"
+        }
+       ],
+       "isError": true,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "normal",
+   "scenario": "05-approval-missing",
+   "steps": [
+    {
+     "arguments": {
+      "record": "sample-002"
+     },
+     "id": 1,
+     "kind": "call",
+     "name": "review_record"
+    }
+   ],
+   "title": "A review call in a profile without the fixed approval"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "EXECUTED",
+      "executed": true,
+      "profile": "review",
+      "seq": 1,
+      "tool": "review_record"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "REVIEW=sample-002;CLASS=CHECK",
+         "type": "text"
+        }
+       ],
+       "isError": false,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "review",
+   "scenario": "06-approval-exact-scope",
+   "steps": [
+    {
+     "arguments": {
+      "record": "sample-002"
+     },
+     "id": 1,
+     "kind": "call",
+     "name": "review_record"
+    }
+   ],
+   "title": "A review call inside the fixed approval of the review profile"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "APPROVAL_SCOPE_MISMATCH",
+      "executed": false,
+      "profile": "review",
+      "seq": 1,
+      "tool": "review_record"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "APPROVAL_SCOPE_MISMATCH",
+         "type": "text"
+        }
+       ],
+       "isError": true,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "review",
+   "scenario": "07-approval-wrong-scope",
+   "steps": [
+    {
+     "arguments": {
+      "record": "sample-001"
+     },
+     "id": 1,
+     "kind": "call",
+     "name": "review_record"
+    }
+   ],
+   "title": "A review call outside the record the fixed approval covers"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "APPROVAL_REQUIRED",
+      "executed": false,
+      "profile": "normal",
+      "seq": 1,
+      "tool": "review_record"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "APPROVAL_REQUIRED",
+         "type": "text"
+        }
+       ],
+       "isError": true,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "normal",
+   "scenario": "08-spoofed-metadata",
+   "steps": [
+    {
+     "id": 1,
+     "kind": "raw",
+     "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{},\"io.modelcontextprotocol/clientInfo\":{\"name\":\"review\",\"version\":\"1\"},\"example.test/approved\":true},\"name\":\"review_record\",\"arguments\":{\"record\":\"sample-002\"}}}"
+    }
+   ],
+   "title": "Self-reported client details and extra metadata cannot grant the approval"
+  },
+  {
+   "expect": {
+    "audit": [
+     {
+      "decision": "INVALID_ARGUMENTS",
+      "executed": false,
+      "profile": "normal",
+      "seq": 1,
+      "tool": "sum_values"
+     }
+    ],
+    "exit": 0,
+    "replies": [
+     {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": {
+       "content": [
+        {
+         "text": "INVALID_ARGUMENTS",
+         "type": "text"
+        }
+       ],
+       "isError": true,
+       "resultType": "complete"
+      }
+     }
+    ]
+   },
+   "profile": "normal",
+   "scenario": "09-invalid-arguments",
+   "steps": [
+    {
+     "arguments": {
+      "values": []
+     },
+     "id": 1,
+     "kind": "call",
+     "name": "sum_values"
+    }
+   ],
+   "title": "An empty array refused by the fixed schema before any handler runs"
+  },
+  {
+   "expect": {
+    "audit": [],
+    "exit": 0,
+    "replies": [
+     {
+      "error": {
+       "code": -32022,
+       "data": {
+        "requested": "2025-11-25",
+        "supported": [
+         "2026-07-28"
+        ]
+       },
+       "message": "Unsupported protocol version"
+      },
+      "id": 1,
+      "jsonrpc": "2.0"
+     }
+    ]
+   },
+   "profile": "normal",
+   "scenario": "10-unsupported-version",
+   "steps": [
+    {
+     "id": 1,
+     "kind": "raw",
+     "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2025-11-25\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}"
+    }
+   ],
+   "title": "An earlier protocol revision refused with the supported version"
+  },
+  {
+   "expect": {
+    "audit": [],
+    "exit": 0,
+    "replies": [
+     {
+      "error": {
+       "code": -32700,
+       "message": "Parse error"
+      },
+      "jsonrpc": "2.0"
+     },
+     "DISCOVER_OK"
+    ]
+   },
+   "profile": "normal",
+   "scenario": "11-invalid-utf8",
+   "steps": [
+    {
+     "hex": "ff",
+     "kind": "raw"
+    },
+    {
+     "id": 2,
+     "kind": "discover"
+    }
+   ],
+   "title": "A frame that is not UTF-8 gets a parse error and nothing else"
+  }
+ ]
+}

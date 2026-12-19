@@ -1,0 +1,175 @@
+{
+  "counts": {
+    "FAIL": 0,
+    "LIMITATION": 3,
+    "PASS": 11
+  },
+  "results": [
+    {
+      "audit_decisions": [],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "DISCOVER_OK",
+        "CATALOG:lookup_record,review_record,sum_values"
+      ],
+      "result": "PASS",
+      "scenario": "01-discovery-and-catalog",
+      "title": "Discovery and the tool catalog, checked by the client against its own copy of the contract"
+    },
+    {
+      "audit_decisions": [
+        "EXECUTED"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "TOOL RECORD=sample-001;STATE=READY;UNITS=7"
+      ],
+      "result": "PASS",
+      "scenario": "02-lookup-record",
+      "title": "A direct lookup in the normal profile, without discovery first"
+    },
+    {
+      "audit_decisions": [
+        "EXECUTED"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "TOOL SUM=6"
+      ],
+      "result": "PASS",
+      "scenario": "03-sum-values",
+      "title": "A bounded integer sum"
+    },
+    {
+      "audit_decisions": [
+        "POLICY_DENIED"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "restricted",
+      "replies": [
+        "CATALOG:review_record,sum_values",
+        "TOOL_ERROR POLICY_DENIED"
+      ],
+      "result": "PASS",
+      "scenario": "04-restricted-direct-denial",
+      "title": "A direct lookup refused by the restricted profile, although the record is valid"
+    },
+    {
+      "audit_decisions": [
+        "APPROVAL_REQUIRED"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "TOOL_ERROR APPROVAL_REQUIRED"
+      ],
+      "result": "PASS",
+      "scenario": "05-approval-missing",
+      "title": "A review call in a profile without the fixed approval"
+    },
+    {
+      "audit_decisions": [
+        "EXECUTED"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "review",
+      "replies": [
+        "TOOL REVIEW=sample-002;CLASS=CHECK"
+      ],
+      "result": "PASS",
+      "scenario": "06-approval-exact-scope",
+      "title": "A review call inside the fixed approval of the review profile"
+    },
+    {
+      "audit_decisions": [
+        "APPROVAL_SCOPE_MISMATCH"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "review",
+      "replies": [
+        "TOOL_ERROR APPROVAL_SCOPE_MISMATCH"
+      ],
+      "result": "PASS",
+      "scenario": "07-approval-wrong-scope",
+      "title": "A review call outside the record the fixed approval covers"
+    },
+    {
+      "audit_decisions": [
+        "APPROVAL_REQUIRED"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "TOOL_ERROR APPROVAL_REQUIRED"
+      ],
+      "result": "PASS",
+      "scenario": "08-spoofed-metadata",
+      "title": "Self-reported client details and extra metadata cannot grant the approval"
+    },
+    {
+      "audit_decisions": [
+        "INVALID_ARGUMENTS"
+      ],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "TOOL_ERROR INVALID_ARGUMENTS"
+      ],
+      "result": "PASS",
+      "scenario": "09-invalid-arguments",
+      "title": "An empty array refused by the fixed schema before any handler runs"
+    },
+    {
+      "audit_decisions": [],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "ERROR -32022"
+      ],
+      "result": "PASS",
+      "scenario": "10-unsupported-version",
+      "title": "An earlier protocol revision refused with the supported version"
+    },
+    {
+      "audit_decisions": [],
+      "client_error": null,
+      "exit_code": 0,
+      "profile": "normal",
+      "replies": [
+        "ERROR -32700",
+        "DISCOVER_OK"
+      ],
+      "result": "PASS",
+      "scenario": "11-invalid-utf8",
+      "title": "A frame that is not UTF-8 gets a parse error and nothing else"
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "not-an-os-sandbox",
+      "title": "The client starts the child with an empty environment, no shell and a fixed command. That keeps inherited settings out. It is not an operating-system sandbox."
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "not-full-mcp-conformance",
+      "title": "The lab implements a small request and response subset of one protocol revision. It makes no claim of compatibility with other MCP clients or servers."
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "no-model-or-remote-tools",
+      "title": "There is no language model, no network transport and no file, shell or external tool. The three tools are fixed computations over synthetic records."
+    }
+  ]
+}

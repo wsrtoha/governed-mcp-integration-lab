@@ -1,0 +1,13 @@
+flowchart LR
+  RUN[/"trusted runner<br/>picks one fixed profile"/] --> CLIENT[bundled client<br/>fixed child command, empty environment]
+  CLIENT -- "one JSON-RPC request per line<br/>stdin pipe" --> FRAME[frame reader<br/>8192-byte frames, 64 per process]
+  FRAME --> PARSE[strict decoder<br/>UTF-8, depth 16, 12-digit integers]
+  PARSE --> ENV[envelope and metadata<br/>typed IDs, protocol 2026-07-28]
+  ENV --> CALLS[tools/call checks<br/>call shape, tool, schema, profile, approval]
+  CALLS --> TOOLS[three fixed tools<br/>synthetic records and integer sum]
+  CALLS --> AUDIT[audit line on stderr<br/>written before the reply]
+  TOOLS --> AUDIT
+  AUDIT --> REPLY[reply on stdout]
+  ENV --> REPLY
+  REPLY -- "stdout pipe" --> CLIENT
+  CLIENT --> CHECK[client checks<br/>ID, shape, contract, size, deadline]

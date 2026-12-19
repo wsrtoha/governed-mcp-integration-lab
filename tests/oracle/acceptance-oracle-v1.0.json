@@ -1,0 +1,3911 @@
+{
+  "schema_version": "1.0",
+  "provenance": "Preimplementation acceptance cases authored independently of the implementation. No test execution or conformance claim.",
+  "protocol_version": "2026-07-28",
+  "wire_case_count": 66,
+  "cases": [
+    {
+      "id": "W001",
+      "title": "discover and deterministic catalog",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":\"r2\",\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": "r2",
+          "result": {
+            "resultType": "complete",
+            "tools": [
+              {
+                "name": "lookup_record",
+                "description": "Read a synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "review_record",
+                "description": "Review an approved synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "sum_values",
+                "description": "Sum bounded integers.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "integer",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "result": {
+            "resultType": "complete",
+            "tools": [
+              {
+                "name": "lookup_record",
+                "description": "Read a synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "review_record",
+                "description": "Review an approved synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "sum_values",
+                "description": "Sum bounded integers.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "integer",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W002",
+      "title": "restricted catalog",
+      "profile": "restricted",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "tools": [
+              {
+                "name": "review_record",
+                "description": "Review an approved synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "sum_values",
+                "description": "Sum bounded integers.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "integer",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W003",
+      "title": "direct lookup without discovery",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "RECORD=sample-001;STATE=READY;UNITS=7"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W004",
+      "title": "three fixed records",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-002\"}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-003\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "RECORD=sample-001;STATE=READY;UNITS=7"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "RECORD=sample-002;STATE=CHECK;UNITS=4"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "RECORD=sample-003;STATE=READY;UNITS=0"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "EXECUTED",
+          "executed": true
+        },
+        {
+          "seq": 2,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "EXECUTED",
+          "executed": true
+        },
+        {
+          "seq": 3,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W005",
+      "title": "min length",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[0]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "SUM=0"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W006",
+      "title": "upper bound",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[1000,1000,1000,1000,1000,1000,1000,1000]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "SUM=8000"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W007",
+      "title": "lower bound",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[-1000,-1000,-1000,-1000,-1000,-1000,-1000,-1000]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "SUM=-8000"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W008",
+      "title": "mixed sum",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[3,-4,7]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "SUM=6"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W009",
+      "title": "empty array",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W010",
+      "title": "length overflow",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[0,0,0,0,0,0,0,0,0]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W011",
+      "title": "upper integer overflow",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[1001]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W012",
+      "title": "lower integer overflow",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[-1001]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W013",
+      "title": "boolean is not integer",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[true]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W014",
+      "title": "float is not integer",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[1.5]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W015",
+      "title": "numeric string rejected",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[\"2\"]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W016",
+      "title": "null element",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[null]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W017",
+      "title": "nonarray",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":{\"x\":1}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W018",
+      "title": "missing values",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W019",
+      "title": "additional property",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[1],\"extra\":false}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W020",
+      "title": "unknown record",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-004\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W021",
+      "title": "record type",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":1}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W022",
+      "title": "approval injection in arguments",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\",\"approved\":true}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W023",
+      "title": "extra path argument",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\",\"path\":\"sample-002\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W024",
+      "title": "restricted direct call refused",
+      "profile": "restricted",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "POLICY_DENIED"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "restricted",
+          "tool": "lookup_record",
+          "decision": "POLICY_DENIED",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W025",
+      "title": "schema precedes policy",
+      "profile": "restricted",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-004\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "INVALID_ARGUMENTS"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "restricted",
+          "tool": "lookup_record",
+          "decision": "INVALID_ARGUMENTS",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W026",
+      "title": "approval missing",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"review_record\",\"arguments\":{\"record\":\"sample-002\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "APPROVAL_REQUIRED"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "review_record",
+          "decision": "APPROVAL_REQUIRED",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W027",
+      "title": "approval exact scope",
+      "profile": "review",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"review_record\",\"arguments\":{\"record\":\"sample-002\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "REVIEW=sample-002;CLASS=CHECK"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "review",
+          "tool": "review_record",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W028",
+      "title": "approval wrong scope",
+      "profile": "review",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"review_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "APPROVAL_SCOPE_MISMATCH"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "review",
+          "tool": "review_record",
+          "decision": "APPROVAL_SCOPE_MISMATCH",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W029",
+      "title": "spoofed metadata cannot authorize",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{},\"io.modelcontextprotocol/clientInfo\":{\"name\":\"review\",\"version\":\"1\"},\"example.test/approved\":true},\"name\":\"review_record\",\"arguments\":{\"record\":\"sample-002\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "APPROVAL_REQUIRED"
+              }
+            ],
+            "isError": true
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "review_record",
+          "decision": "APPROVAL_REQUIRED",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W030",
+      "title": "approval injection in call parameters",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"review_record\",\"arguments\":{\"record\":\"sample-002\"},\"approved\":true}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "review_record",
+          "decision": "INVALID_CALL",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W031",
+      "title": "known tool wrong argument object",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":null}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "INVALID_CALL",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W032",
+      "title": "unknown tool no reflection",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"unregistered_tool\",\"arguments\":{}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "unknown",
+          "decision": "UNKNOWN_TOOL",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W033",
+      "title": "malformed call missing name",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"arguments\":{}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "unknown",
+          "decision": "INVALID_CALL",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W034",
+      "title": "malformed call missing arguments",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\"}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "lookup_record",
+          "decision": "INVALID_CALL",
+          "executed": false
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W035",
+      "title": "missing version metadata",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W036",
+      "title": "missing capabilities",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W037",
+      "title": "wrong capability type",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":[]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W038",
+      "title": "unsupported prior version",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2025-11-25\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32022,
+            "message": "Unsupported protocol version",
+            "data": {
+              "supported": [
+                "2026-07-28"
+              ],
+              "requested": "2025-11-25"
+            }
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W039",
+      "title": "malformed version no reflection",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"not-a-version\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W040",
+      "title": "unknown method",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32601,
+            "message": "Method not found"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W041",
+      "title": "unsupported cursor",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"cursor\":\"r1\"}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32602,
+            "message": "Invalid params"
+          },
+          "id": 1
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W042",
+      "title": "null id",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":null,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W043",
+      "title": "bool id",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":true,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W044",
+      "title": "float id",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1.5,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W045",
+      "title": "negative id",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":-1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W046",
+      "title": "id overflow",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1000001,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W047",
+      "title": "restricted string id",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":\"arbitrary\",\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W048",
+      "title": "batch not accepted",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "[]",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W049",
+      "title": "extra envelope keys",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}},\"extra\":1}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32600,
+            "message": "Invalid Request"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W050",
+      "title": "notification has no side effect",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "result": {
+            "resultType": "complete",
+            "tools": [
+              {
+                "name": "lookup_record",
+                "description": "Read a synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "review_record",
+                "description": "Review an approved synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "sum_values",
+                "description": "Sum bounded integers.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "integer",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W051",
+      "title": "duplicate typed id after completion is a new read",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[1]}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"sum_values\",\"arguments\":{\"values\":[2]}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "SUM=1"
+              }
+            ],
+            "isError": false
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "content": [
+              {
+                "type": "text",
+                "text": "SUM=2"
+              }
+            ],
+            "isError": false
+          }
+        }
+      ],
+      "audit": [
+        {
+          "seq": 1,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "EXECUTED",
+          "executed": true
+        },
+        {
+          "seq": 2,
+          "profile": "normal",
+          "tool": "sum_values",
+          "decision": "EXECUTED",
+          "executed": true
+        }
+      ],
+      "exit": 0
+    },
+    {
+      "id": "W052",
+      "title": "invalid UTF8",
+      "profile": "normal",
+      "frames": [
+        {
+          "hex": "ff",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W053",
+      "title": "duplicate object key",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"jsonrpc\":\"2.0\"}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W054",
+      "title": "duplicate nested key",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"outer\":{\"a\":1,\"a\":2}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W055",
+      "title": "nonfinite literal",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"x\":NaN}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W056",
+      "title": "nonfinite overflow exponent",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"x\":1e999}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W057",
+      "title": "unpaired surrogate",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"x\":\"\\ud800\"}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W058",
+      "title": "integer token too long",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"x\":1234567890123}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W059",
+      "title": "excess nesting",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W060",
+      "title": "malformed recovery then valid",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W061",
+      "title": "exact maximum frame",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "tools": [
+              {
+                "name": "lookup_record",
+                "description": "Read a synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "review_record",
+                "description": "Review an approved synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "sum_values",
+                "description": "Sum bounded integers.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "integer",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W062",
+      "title": "oversize frame terminates",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 2
+    },
+    {
+      "id": "W063",
+      "title": "partial frame EOF terminates",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": false
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": -32700,
+            "message": "Parse error"
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 2
+    },
+    {
+      "id": "W064",
+      "title": "CRLF framing",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}\r",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "tools": [
+              {
+                "name": "lookup_record",
+                "description": "Read a synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "review_record",
+                "description": "Review an approved synthetic record.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "record": {
+                      "type": "string",
+                      "enum": [
+                        "sample-001",
+                        "sample-002",
+                        "sample-003"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "record"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "name": "sum_values",
+                "description": "Sum bounded integers.",
+                "inputSchema": {
+                  "type": "object",
+                  "properties": {
+                    "values": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "integer",
+                        "minimum": -1000,
+                        "maximum": 1000
+                      }
+                    }
+                  },
+                  "required": [
+                    "values"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W065",
+      "title": "empty EOF",
+      "profile": "normal",
+      "frames": [],
+      "responses": [],
+      "audit": [],
+      "exit": 0
+    },
+    {
+      "id": "W066",
+      "title": "64 frame cap prevents 65th dispatch",
+      "profile": "normal",
+      "frames": [
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":5,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":6,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":7,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":8,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":9,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":10,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":11,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":12,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":13,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":14,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":15,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":16,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":17,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":18,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":19,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":20,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":21,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":22,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":23,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":24,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":25,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":26,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":27,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":28,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":29,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":30,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":31,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":32,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":33,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":34,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":35,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":36,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":37,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":38,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":39,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":40,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":41,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":42,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":43,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":44,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":45,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":46,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":47,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":48,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":49,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":50,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":51,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":52,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":53,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":54,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":55,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":56,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":57,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":58,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":59,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":60,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":61,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":62,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":63,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":64,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}}}}",
+          "lf": true
+        },
+        {
+          "text": "{\"jsonrpc\":\"2.0\",\"id\":65,\"method\":\"tools/call\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientCapabilities\":{}},\"name\":\"lookup_record\",\"arguments\":{\"record\":\"sample-001\"}}}",
+          "lf": true
+        }
+      ],
+      "responses": [
+        {
+          "jsonrpc": "2.0",
+          "id": 1,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 2,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 3,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 4,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 5,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 6,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 7,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 8,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 9,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 10,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 11,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 12,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 13,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 14,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 15,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 16,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 17,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 18,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 19,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 20,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 21,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 22,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 23,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 24,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 25,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 26,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 27,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 28,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 29,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 30,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 31,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 32,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 33,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 34,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 35,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 36,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 37,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 38,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 39,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 40,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 41,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 42,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 43,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 44,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 45,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 46,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 47,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 48,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 49,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 50,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 51,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 52,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 53,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 54,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 55,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 56,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 57,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 58,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 59,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 60,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 61,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 62,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 63,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        },
+        {
+          "jsonrpc": "2.0",
+          "id": 64,
+          "result": {
+            "resultType": "complete",
+            "supportedVersions": [
+              "2026-07-28"
+            ],
+            "capabilities": {
+              "tools": {}
+            },
+            "_meta": {
+              "io.modelcontextprotocol/serverInfo": {
+                "name": "governed-mcp-lab",
+                "version": "0.1.0"
+              }
+            }
+          }
+        }
+      ],
+      "audit": [],
+      "exit": 0
+    }
+  ]
+}
