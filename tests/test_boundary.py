@@ -169,7 +169,7 @@ def _running(pid):
     try:
         with open("/proc/%d/stat" % pid, encoding="ascii") as handle:
             return handle.read().split(") ", 1)[1][0] not in "ZX"
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
         return False
 
 
